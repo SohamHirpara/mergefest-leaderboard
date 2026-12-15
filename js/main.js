@@ -49,6 +49,26 @@ function drawClock() {
     .join("");
 }
 
+function updateCountdownLabel() {
+  const left = Math.max(0, Math.floor((new Date(config.start).getTime() - Date.now()) / 1000));
+
+  const days = Math.floor(left / 86400);
+  const hours = Math.floor((left % 86400) / 3600);
+  const minutes = Math.floor((left % 3600) / 60);
+
+  const formatUnit = (value, unit) => `${value} ${unit}${value === 1 ? "" : "s"}`;
+
+  const parts = [];
+  if (days > 0) parts.push(formatUnit(days, "day"));
+  if (days > 0 || hours > 0) parts.push(formatUnit(hours, "hour"));
+  if (days > 0 || hours > 0 || minutes > 0) parts.push(formatUnit(minutes, "minute"));
+
+  countdown.setAttribute(
+    "aria-label",
+    parts.length ? `Starts in ${parts.join(", ")}` : "Starts in less than a minute",
+  );
+}
+
 function showMessage(text) {
   tableWrap.hidden = true;
   message.hidden = false;
@@ -205,13 +225,23 @@ setInterval(() => {
     refresh();
   }
 }, 1000);
+
 setInterval(() => {
   if (snapshot) staleWarning.hidden = !isStale(snapshot.generatedAt, phase());
   if (snapshot && phase() !== "before") renderStatus(phase());
+  if (phase() === "before") {
+    updateCountdownLabel();
+  }
 }, 60_000);
+
 setInterval(() => {
   if (phase() === "live" && !source.mock) refresh();
 }, config.refreshMs);
 
 drawClock();
+
+if (phase() === "before") {
+  updateCountdownLabel();
+}
+
 refresh();

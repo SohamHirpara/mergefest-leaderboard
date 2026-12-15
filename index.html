@@ -38,7 +38,9 @@
     <main class="band">
       <div class="wrap">
         <h1 class="title">Leaderboard</h1>
-        <p class="status" id="status">Goes live when the sprint starts on 15 December.</p>
+        <p class="status" id="status" role="status">
+          Goes live when the sprint starts on 15 December.
+        </p>
         <p class="stale-warning" id="staleWarning" hidden>These standings may be out of date.</p>
 
         <dl class="totals" id="totals" aria-label="Sprint totals" hidden>
@@ -84,9 +86,14 @@
           />
         </div>
 
-        <div class="countdown" id="countdown">
+        <div
+          class="countdown"
+          id="countdown"
+          role="timer"
+          aria-label="Countdown until the leaderboard goes live"
+        >
           <p class="label">Leaderboard goes live in</p>
-          <div class="clock" id="clock"></div>
+          <div class="clock" id="clock" aria-hidden="true"></div>
           <p class="hint">
             Points appear here a few minutes after each pull request merges. The first merge takes
             the top spot.
